@@ -2,13 +2,13 @@
 
 namespace App\Services;
 
-use App\Models\User\TelegramMessage;
+use App\Models\User\UserMessage;
 
 class TelegramLogger
 {
     public function userMessage(int $chatId, ?int $userId, string $text): void
     {
-        TelegramMessage::create([
+        UserMessage::create([
             'chat_id' => $chatId,
             'user_id' => $userId,
             'type' => 'user',
@@ -18,7 +18,7 @@ class TelegramLogger
 
     public function botMessage(int $chatId, string $text): void
     {
-        TelegramMessage::create([
+        UserMessage::create([
             'chat_id' => $chatId,
             'type' => 'bot',
             'message' => $text
