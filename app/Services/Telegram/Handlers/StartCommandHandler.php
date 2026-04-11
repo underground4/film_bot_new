@@ -9,16 +9,12 @@ class StartCommandHandler extends BaseCommandHandler
         $userName = $update['message']['from']['first_name'] ?? 'гость';
 
         $message = "🌟 Привет, {$userName}! 🌟\n\n";
-        $message .= "Я бот, который поможет вам с:\n";
-        $message .= "📦 Просмотр товаров\n";
-        $message .= "🛒 Оформление заказов\n";
-        $message .= "📞 Связь с поддержкой\n\n";
+        $message .= "Я бот, который поможет вам с поиском фильмов и сериалов:\n";
         $message .= "Используйте /help для списка команд";
 
         $keyboard = [
             'keyboard' => [
-                ['📦 Каталог', '🛒 Корзина'],
-                ['📞 Контакты', '❓ Помощь']
+                ['❓ Помощь']
             ],
             'resize_keyboard' => true
         ];

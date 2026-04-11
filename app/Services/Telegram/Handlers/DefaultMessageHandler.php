@@ -12,15 +12,10 @@ class DefaultMessageHandler extends BaseCommandHandler
 
         // Получаем статус пользователя
         $status = $chatMember->get('status');
-        \Log::error(print_r($chatMember, true));
 
         if (in_array($status, ['creator', 'administrator', 'member'])) {
             // Определяем интенты пользователя
-            if (str_contains($text, 'каталог') || str_contains($text, 'товар')) {
-                $this->showCatalog($chatId);
-            } elseif (str_contains($text, 'контакт')) {
-                $this->showContacts($chatId);
-            } elseif (str_contains($text, 'помощь')) {
+            if (str_contains($text, 'помощь')) {
                 $this->sendMessage($chatId, "Используйте /help для списка команд");
             } else {
                 $this->sendMessage($chatId, "Я вас не понял. Напишите /help чтобы увидеть команды.");
