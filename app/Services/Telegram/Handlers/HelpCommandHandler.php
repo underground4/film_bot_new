@@ -10,7 +10,7 @@ class HelpCommandHandler extends BaseCommandHandler
 
         $keyboard = [
             'keyboard' => [
-                ['❓ Пацаны']
+                ['Пацаны']
             ],
             'resize_keyboard' => true
         ];
