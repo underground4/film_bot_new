@@ -18,6 +18,8 @@ class TelegramWebhookController extends Controller
     {
         $update = $request->all();
 
+        \Log::error(print_r($update, true));
+
         // Передаем обновление в менеджер обработчиков
         $this->handlerManager->handle($update);
 
