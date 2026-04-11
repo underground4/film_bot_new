@@ -34,4 +34,12 @@ abstract class BaseCommandHandler
         // Сохраняем ответ бота
         $this->logger->botMessage($chatId, $text);
     }
+
+    protected function getChatMember(int $chatId, int $userId,): \Telegram\Bot\Objects\ChatMember
+    {
+        return $this->telegram->getChatMember([
+            'chat_id' => $chatId,
+            'user_id' => $userId
+        ]);
+    }
 }
