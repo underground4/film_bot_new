@@ -29,7 +29,11 @@ abstract class BaseCommandHandler
             $params['reply_markup'] = json_encode($replyMarkup);
         }
 
-        $response = $this->telegram->sendMessage($params);
+        try {
+            $response = $this->telegram->sendMessage($params);
+        } catch (\Throwable $exception) {
+
+        }
 
         // Сохраняем ответ бота
         $this->logger->botMessage($chatId, $text);
