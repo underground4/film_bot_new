@@ -2,6 +2,7 @@
 
 namespace App\Services\Telegram\Handlers;
 
+use App\Services\TelegramLogger;
 use Illuminate\Container\Container;
 
 class MessageHandlerManager
@@ -61,7 +62,7 @@ class MessageHandlerManager
             return;
         }
 
-        $logger = $this->container->make(\App\Services\TelegramLogger::class);
+        $logger = $this->container->make(TelegramLogger::class);
         $logger->userMessage($chatId, $userId, $text);
     }
 }
