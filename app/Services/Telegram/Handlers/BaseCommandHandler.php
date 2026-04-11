@@ -41,9 +41,17 @@ abstract class BaseCommandHandler
 
     protected function getChatMember(int $chatId, int $userId)
     {
-        return $this->telegram->getChatMember([
-            'chat_id' => $chatId,
-            'user_id' => $userId
-        ]);
+        $chatMember = [];
+
+        try {
+            $chatMember = $this->telegram->getChatMember([
+                'chat_id' => $chatId,
+                'user_id' => $userId
+            ]);
+        } catch (\Throwable $exception) {
+            $chatMember['status'] = 'blocked';
+        }
+
+        return $chatMember;
     }
 }
