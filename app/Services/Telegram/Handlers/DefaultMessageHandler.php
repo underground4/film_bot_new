@@ -14,7 +14,7 @@ class DefaultMessageHandler extends BaseCommandHandler
         $status = $chatMember->get('status');
         \Log::error(print_r($chatMember, true));
 
-        if ($status == 'member') {
+        if (in_array($status, ['creator', 'administrator', 'member'])) {
             // Определяем интенты пользователя
             if (str_contains($text, 'каталог') || str_contains($text, 'товар')) {
                 $this->showCatalog($chatId);
