@@ -2,6 +2,7 @@
 
 namespace App\Services\Telegram\Handlers;
 
+use App\Services\TelegramLogger;
 use Telegram\Bot\Api;
 
 abstract class BaseCommandHandler
