@@ -2,5 +2,5 @@
 
 use App\Http\Controllers\TelegramWebhookController;
 
-Route::post('/telegram/webhook', [TelegramWebhookController::class, 'handle'])
-    ->middleware('verify.telegram');;
+Route::match(['get', 'post'], '/telegram/webhook', [TelegramWebhookController::class, 'handle'])
+    ->middleware('verify.telegram');
