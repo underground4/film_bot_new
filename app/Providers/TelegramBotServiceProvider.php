@@ -6,8 +6,9 @@ use App\Services\Telegram\Handlers\MessageHandlerManager;
 use App\Services\Telegram\Handlers\StartCommandHandler;
 use App\Services\Telegram\Handlers\HelpCommandHandler;
 use App\Services\Telegram\Handlers\DefaultMessageHandler;
+use Illuminate\Support\ServiceProvider;
 
-class TelegramBotServiceProvider
+class TelegramBotServiceProvider extends ServiceProvider
 {
     public function register(): void
     {
