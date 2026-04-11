@@ -28,6 +28,13 @@ class TelegramBotServiceProvider
 
     public function boot(): void
     {
-        //
+        $manager = app(MessageHandlerManager::class);
+
+        // Устанавливаем обработчик по умолчанию
+        $manager->setDefaultHandler(DefaultMessageHandler::class);
+
+        // Регистрируем команды
+        $manager->registerCommand('/start', StartCommandHandler::class);
+        $manager->registerCommand('/help', HelpCommandHandler::class);
     }
 }
