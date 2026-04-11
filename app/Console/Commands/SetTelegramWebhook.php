@@ -8,7 +8,7 @@ use Illuminate\Console\Command;
 use Telegram\Bot\Api;
 use Telegram\Bot\Exceptions\TelegramSDKException;
 
-#[Signature('app:set-telegram-webhook')]
+#[Signature('app:set-telegram-webhook {url?}')]
 #[Description('Command description')]
 class SetTelegramWebhook extends Command
 {
