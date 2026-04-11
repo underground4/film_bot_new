@@ -1,0 +1,42 @@
+<?php
+
+namespace App\Services\Telegram\Handlers;
+
+class DefaultMessageHandler extends BaseCommandHandler
+{
+    public function handle(int $chatId, int $userId, string $text, array $update): void
+    {
+        $text = mb_strtolower($text);
+
+        // Определяем интенты пользователя
+        if (str_contains($text, 'каталог') || str_contains($text, 'товар')) {
+            $this->showCatalog($chatId);
+        } elseif (str_contains($text, 'контакт')) {
+            $this->showContacts($chatId);
+        } elseif (str_contains($text, 'помощь')) {
+            $this->sendMessage($chatId, "Используйте /help для списка команд");
+        } else {
+            $this->sendMessage($chatId, "Я вас не понял. Напишите /help чтобы увидеть команды.");
+        }
+    }
+
+    private function showCatalog(int $chatId): void
+    {
+        $catalog = "🛍 *Наш каталог:*\n\n";
+        $catalog .= "1️⃣ Товар А - 1000₽\n";
+        $catalog .= "2️⃣ Товар Б - 2000₽\n";
+        $catalog .= "3️⃣ Товар В - 3000₽\n\n";
+        $catalog .= "Напишите номер товара для заказа";
+
+        $this->sendMessage($chatId, $catalog);
+    }
+
+    private function showContacts(int $chatId): void
+    {
+        $contacts = "📞 *Наши контакты:*\n\n";
+        $contacts .= "Email: support@example.com\n";
+        $contacts .= "Телефон: +7 (999) 123-45-67";
+
+        $this->sendMessage($chatId, $contacts);
+    }
+}
