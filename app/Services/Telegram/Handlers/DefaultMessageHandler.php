@@ -12,6 +12,7 @@ class DefaultMessageHandler extends BaseCommandHandler
 
         // Получаем статус пользователя
         $status = $chatMember->get('status');
+        \Log::error(print_r($chatMember, true));
 
         if ($status == 'member') {
             // Определяем интенты пользователя
@@ -25,10 +26,10 @@ class DefaultMessageHandler extends BaseCommandHandler
                 $this->sendMessage($chatId, "Я вас не понял. Напишите /help чтобы увидеть команды.");
             }
         } else {
-            $this->sendMessage($chatId, '❌ Вы не подписаны на канал. Пожалуйста, подпишитесь: https://t.me/ваш_канал', [
+            $this->sendMessage($chatId, '❌ Вы не подписаны на канал. Пожалуйста, подпишитесь: https://t.me/patsany4', [
                 'inline_keyboard' => [
                     [
-                        ['text' => '📢 Подписаться', 'url' => 'https://t.me/ваш_канал']
+                        ['text' => '📢 Подписаться', 'url' => 'https://t.me/patsany4']
                     ]
                 ]
             ]);
