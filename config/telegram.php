@@ -42,13 +42,14 @@ return [
             'commands' => [
                 // Acme\Project\Commands\MyTelegramBot\BotCommand::class
             ],
-            'webhook_secret' => env('TELEGRAM_WEBHOOK_SECRET', null),
         ],
 
         //        'mySecondBot' => [
         //            'token' => '123456:abc',
         //        ],
     ],
+
+    'webhook_secret' => env('TELEGRAM_WEBHOOK_SECRET', null),
 
     /*
     |--------------------------------------------------------------------------
