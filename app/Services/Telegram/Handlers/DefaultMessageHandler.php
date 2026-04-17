@@ -13,10 +13,12 @@ class DefaultMessageHandler extends BaseCommandHandler
         // Получаем статус пользователя
         $status = $chatMember->get('status');
 
+        $text = mb_strtolower($text);
+
         if (in_array($status, ['creator', 'administrator', 'member'])) {
             // Определяем интенты пользователя
-            if (str_contains($text, 'помощь')) {
-                $this->sendMessage($chatId, "Используйте /help для списка команд");
+            if (str_contains($text, 'пацаны')) {
+                $this->sendMessage($chatId, "https://t.me/serial_patsany_5");
             } else {
                 $this->sendMessage($chatId, "Я вас не понял. Напишите /help чтобы увидеть команды.");
             }
@@ -29,8 +31,6 @@ class DefaultMessageHandler extends BaseCommandHandler
                 ]
             ]);
         }
-
-        $text = mb_strtolower($text);
     }
 
     private function showCatalog(int $chatId): void
